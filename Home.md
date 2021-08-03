@@ -2,12 +2,12 @@
 
 ## Get started
 
-[Standard Method](/documentation/scripting_method/getting-started.md)\
-["With" Method](/documentation/with_statement_method/getting-started.md)\
-[Wrapper Method](/documentation/wrapper_method/getting-started.md)
+[Standard Method](Scripting)\
+["With" Method](With)\
+[Wrapper Method](Wrapper Home)
 
 ## Documentation
-[Standard Method](/documentation/scripting_method/index.md)\
-["With" Method](/documentation/with_statement_method/index.md)\
-[Wrapper Method](/documentation/wrapper_method/index.md)\
-[Commands](/documentation/commands/index.md)
+[Standard Method](Scripting Getting Started)\
+["With" Method](With Getting Started)\
+[Wrapper Method](Wrapper Getting Started)\
+[Commands]()
