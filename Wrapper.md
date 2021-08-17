@@ -1,5 +1,11 @@
 # Datapack_wrap documentation
 
+## Imports Used
+```py
+from commandblock_py.commands import basic_commands
+from src.commandblock_py.wrapper import *
+```
+
 ## `def __init__(self, datapack_name:str, namespace_id:str, pack_version:int, loadjson:str, tickjson:str, datapack_description:str = "This datapack was created using commandblock_py") -> None`
 Takes the values and initializes the wrapper
 
@@ -8,12 +14,12 @@ Example usage:
 mypack = Datapack_wrap(datapack_name="my_cool_datapack", namespace_id="dp", pack_version=7, datapack_description="My brand new datapack", loadjson="load", tickjson="tock")
 ```
 
-## `def new_function(self, file:str)`
+## `def new_function(self, dir:str = "", namespace:str = '')`
 Registers a new function
 
 Example usage:
 ```py
-@mypack.new_function('load')
+@mypack.new_function()
 ```
 
 ## `def gen(self, zip:bool=True)`

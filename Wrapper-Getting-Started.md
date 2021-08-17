@@ -21,35 +21,35 @@ Lets first break it down
 Now that we broke it down we can continue to the next part, actually making the functions
 Add this to your file
 ```py
-@mypack.new_function('load')
-def test(ctx):
+@mypack.new_function()
+def load(ctx):
     ctx.register(commands.say(content='hi'))
 ```
 Now you could also do
 ```py
-@mypack.new_function('load')
-def test(ctx):
+@mypack.new_function()
+def load(ctx):
     ctx.register('say hi')
 ```
 But for now we are gonna stick to the first one
-And repeat the same for the tick file but instead of `load` in `@mypack.new_function('load')` change it with what you put down as your tick file
+And repeat the same for the tick file but instead of `load` as the function name change it with what you put down as your tick file
 
 Lets break this down
-- `@mypack.new_function('load')` makes a new function with the name load (which is what we made our load function in the initialization)
+- `@mypack.new_function()` registers a new function
 
-- `def test(ctx):` makes a new python function with the context
+- `def test(ctx):` makes a new python function with the name load (which is what we made our load function in the initialization) with the context
 
 - and finally `ctx.register(commands.say(content='hi'))` registers a new command, say, with the content `hi`
 
 Now lets add a new function that runs every minecraft tick
 ```py
-@mypack.new_function('tock')
-def test2(ctx):
+@mypack.new_function()
+def tock(ctx):
     ctx.register('say hi!')
     ctx.register(commands.say(content='tick tock'))
 ```
 
-Now that we broke it down, add this to the very end to generate the datapack
+Now add this to the very end to generate the datapack
 ```py
 if __name__ == "__main__":
     mypack.gen(zip=False)
@@ -58,7 +58,7 @@ and run it
 
 Now if you did everything correctly you might notice theres an error that says `ERROR : Your Datapack doesn't contain a "load" or a "tock" function or both`, if you have another error check if you did everything correctly
 
-This is because we haven't actually called our python functions, you can call them by adding them above `mypack.gen(zip=False)` or by putting `@mypack.make_auto_run` above the functions
+This is because we haven't actually called our python functions, you can call them by adding them above `mypack.gen(zip=False)` (for example `tock()`) or by putting `@mypack.make_auto_run` above the functions
 
 The final code should look something like this
 ```py
@@ -68,13 +68,13 @@ from commandblock_py.basic_commands import commands
 mypack = Datapack_wrap(datapack_name="cool_dasadtapack", namespace_id="asadsdsdbc", pack_version=7, datapack_description="My brand new datapack", loadjson="load", tickjson="tock")
 
 @mypack.make_auto_run
-@mypack.new_function('load')
-def test(ctx):
+@mypack.new_function()
+def load(ctx):
     ctx.register(commands.say(content='hi'))
 
 @mypack.make_auto_run
 @mypack.new_function('tock')
-def test2(ctx):
+def tock(ctx):
     ctx.register('say hi!')
     ctx.register(commands.say(content='tick tock'))
 
